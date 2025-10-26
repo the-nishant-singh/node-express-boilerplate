@@ -1,0 +1,64 @@
+{
+    "name": "backend",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "server": "nodemon  --max-old-space-size=4096  --exec babel-node ./src/index.js ",
+        "mqtt-server": "nodemon  --max-old-space-size=4096  --exec babel-node ./src/mqttIndex.js ",
+        "clean": "rm -rf build && mkdir build",
+        "build-server": "babel -d ./build ./src -s",
+        "prod-build": "npm run clean && npm run build-server",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "prepare": "husky"
+    },
+    "lint-staged": {
+        "*.js": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.json": "prettier --write"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@babel/cli": "^7.21.5",
+        "@babel/core": "^7.21.8",
+        "@babel/node": "^7.20.7",
+        "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
+        "@babel/plugin-transform-runtime": "^7.21.4",
+        "@babel/preset-env": "^7.21.5",
+        "@nishantsingh/verifyenv": "^1.0.5",
+        "@sendgrid/mail": "^8.1.4",
+        "aws-sdk": "^2.1381.0",
+        "axios": "^1.4.0",
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "cron": "^3.1.9",
+        "dotenv": "^16.0.3",
+        "express": "^4.18.2",
+        "jsonwebtoken": "^9.0.0",
+        "lodash": "^4.17.21",
+        "moment": "^2.29.4",
+        "moment-timezone": "^0.5.46",
+        "mqtt": "^5.3.4",
+        "multer": "^1.4.5-lts.1",
+        "mysql2": "^3.7.0",
+        "serverless-http": "^3.2.0",
+        "twilio": "^5.3.5",
+        "uuid": "^9.0.0",
+        "yup": "^1.1.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.36.0",
+        "eslint": "^9.36.0",
+        "eslint-plugin-prettier": "^5.5.4",
+        "eslint-plugin-security": "^3.0.1",
+        "husky": "^9.1.7",
+        "lint-staged": "^16.2.3",
+        "nodemon": "^2.0.22",
+        "prettier": "^3.6.2"
+    }
+}
